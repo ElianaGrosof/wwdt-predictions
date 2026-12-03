@@ -1,0 +1,14 @@
+.DS_Store
+node_modules
+.svelte
+.svelte-kit
+build
+functions
+.netlify
+.env
+.env.*
+!.env.example
+# Local ArchieML copy of the story doc: it can hold draft notes inside :skip blocks.
+src/data/copy.aml
+# Agent tooling (Netlify skills etc.): local only
+.claude

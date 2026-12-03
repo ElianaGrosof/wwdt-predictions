@@ -1,0 +1,12 @@
+{
+	"wwdt": {
+		"page": { "value": "#D8DAE7", "comment": "Page background (lavender)" },
+		"purple": { "value": "#B0B6CF", "comment": "Original light purple: 'no match' square" },
+		"card": { "value": "#F4E1CD", "comment": "Beige: cards and panels" },
+		"ink": { "value": "#263244", "comment": "All text (midnight)" },
+		"line": { "value": "#5B6EBD", "comment": "Lines, borders, arrows (cornflower)" },
+		"exact": { "value": "#A25281", "comment": "Exact or close match (plum)" },
+		"partial": { "value": "#14799C", "comment": "Partially correct (lagoon)" },
+		"fade": { "value": "#43464A", "comment": "Faded dots (used at low opacity)" }
+	}
+}

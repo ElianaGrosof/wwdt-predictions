@@ -1,0 +1,12 @@
+{
+	"category": {
+		"clay": { "value": "#B25630" },
+		"lagoon": { "value": "#14799C" },
+		"violet": { "value": "#65418A" },
+		"moss": { "value": "#357339" },
+		"cornflower": { "value": "#5B6EBD" },
+		"wine": { "value": "#8B333F" },
+		"marigold": { "value": "#917415" },
+		"teal": { "value": "#1E7F72" }
+	}
+}

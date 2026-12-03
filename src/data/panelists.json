@@ -1,0 +1,557 @@
+{
+ "Roxanne Roberts": {
+  "exact": 6,
+  "partial": 18,
+  "total": 306
+ },
+ "Adam Felber": {
+  "exact": 6,
+  "partial": 21,
+  "total": 287
+ },
+ "Paula Poundstone": {
+  "exact": 11,
+  "partial": 16,
+  "total": 253
+ },
+ "Charlie Pierce": {
+  "exact": 3,
+  "partial": 11,
+  "total": 245
+ },
+ "Roy Blount, Jr.": {
+  "exact": 6,
+  "partial": 13,
+  "total": 239
+ },
+ "Mo Rocca": {
+  "exact": 3,
+  "partial": 3,
+  "total": 202
+ },
+ "Tom Bodett": {
+  "exact": 6,
+  "partial": 14,
+  "total": 166
+ },
+ "Amy Dickinson": {
+  "exact": 2,
+  "partial": 6,
+  "total": 125
+ },
+ "Sue Ellicott": {
+  "exact": 4,
+  "partial": 7,
+  "total": 124
+ },
+ "Faith Salie": {
+  "exact": 5,
+  "partial": 9,
+  "total": 117
+ },
+ "Kyrie O'Connor": {
+  "exact": 2,
+  "partial": 4,
+  "total": 104
+ },
+ "P.J. O'Rourke": {
+  "exact": 3,
+  "partial": 3,
+  "total": 88
+ },
+ "Alonzo Bodden": {
+  "exact": 7,
+  "partial": 5,
+  "total": 85
+ },
+ "Peter Grosz": {
+  "exact": 1,
+  "partial": 6,
+  "total": 85
+ },
+ "Luke Burbank": {
+  "exact": 1,
+  "partial": 4,
+  "total": 84
+ },
+ "Brian Babylon": {
+  "exact": 1,
+  "partial": 2,
+  "total": 66
+ },
+ "Adam Burke": {
+  "exact": 4,
+  "partial": 2,
+  "total": 62
+ },
+ "Maz Jobrani": {
+  "exact": 2,
+  "partial": 3,
+  "total": 60
+ },
+ "Helen Hong": {
+  "exact": 2,
+  "partial": 3,
+  "total": 56
+ },
+ "Negin Farsad": {
+  "exact": 0,
+  "partial": 3,
+  "total": 50
+ },
+ "Hari Kondabolu": {
+  "exact": 0,
+  "partial": 3,
+  "total": 38
+ },
+ "Josh Gondelman": {
+  "exact": 0,
+  "partial": 0,
+  "total": 34
+ },
+ "Paul Provenza": {
+  "exact": 1,
+  "partial": 2,
+  "total": 34
+ },
+ "Maeve Higgins": {
+  "exact": 1,
+  "partial": 0,
+  "total": 28
+ },
+ "Jessi Klein": {
+  "exact": 1,
+  "partial": 1,
+  "total": 25
+ },
+ "Tom Papa": {
+  "exact": 0,
+  "partial": 2,
+  "total": 25
+ },
+ "Bobcat Goldthwait": {
+  "exact": 0,
+  "partial": 0,
+  "total": 23
+ },
+ "Joyelle Nicole Johnson": {
+  "exact": 0,
+  "partial": 1,
+  "total": 23
+ },
+ "Dulcé Sloan": {
+  "exact": 1,
+  "partial": 2,
+  "total": 17
+ },
+ "Shantira Jackson": {
+  "exact": 0,
+  "partial": 0,
+  "total": 17
+ },
+ "Emmy Blotnick": {
+  "exact": 0,
+  "partial": 0,
+  "total": 16
+ },
+ "Karen Chee": {
+  "exact": 0,
+  "partial": 1,
+  "total": 16
+ },
+ "Alzo Slade": {
+  "exact": 0,
+  "partial": 0,
+  "total": 14
+ },
+ "Shane O'Neill": {
+  "exact": 0,
+  "partial": 1,
+  "total": 12
+ },
+ "Patt Morrison": {
+  "exact": 0,
+  "partial": 3,
+  "total": 11
+ },
+ "Richard Roeper": {
+  "exact": 0,
+  "partial": 0,
+  "total": 8
+ },
+ "Aamer Haleem": {
+  "exact": 0,
+  "partial": 0,
+  "total": 7
+ },
+ "Cristela Alonzo": {
+  "exact": 0,
+  "partial": 0,
+  "total": 7
+ },
+ "Eugene Cordero": {
+  "exact": 0,
+  "partial": 1,
+  "total": 6
+ },
+ "Joel Kim Booster": {
+  "exact": 0,
+  "partial": 0,
+  "total": 6
+ },
+ "Julia Sweeney": {
+  "exact": 0,
+  "partial": 1,
+  "total": 6
+ },
+ "Rachel Coster": {
+  "exact": 0,
+  "partial": 0,
+  "total": 6
+ },
+ "Angela Nissel": {
+  "exact": 0,
+  "partial": 0,
+  "total": 5
+ },
+ "Bim Adewunmi": {
+  "exact": 0,
+  "partial": 0,
+  "total": 5
+ },
+ "Laci Mosley": {
+  "exact": 0,
+  "partial": 1,
+  "total": 5
+ },
+ "Zainab Johnson": {
+  "exact": 1,
+  "partial": 0,
+  "total": 5
+ },
+ "Alison Stewart": {
+  "exact": 0,
+  "partial": 0,
+  "total": 4
+ },
+ "Evan Smith": {
+  "exact": 0,
+  "partial": 0,
+  "total": 4
+ },
+ "Matt Rogers": {
+  "exact": 1,
+  "partial": 0,
+  "total": 4
+ },
+ "Skyler Higley": {
+  "exact": 0,
+  "partial": 0,
+  "total": 4
+ },
+ "Tara Clancy": {
+  "exact": 0,
+  "partial": 0,
+  "total": 4
+ },
+ "Aida Rodriguez": {
+  "exact": 0,
+  "partial": 0,
+  "total": 3
+ },
+ "Gabe Liedman": {
+  "exact": 1,
+  "partial": 0,
+  "total": 3
+ },
+ "Greg Proops": {
+  "exact": 0,
+  "partial": 0,
+  "total": 3
+ },
+ "Jordan Carlos": {
+  "exact": 0,
+  "partial": 0,
+  "total": 3
+ },
+ "Keegan-Michael Key": {
+  "exact": 0,
+  "partial": 1,
+  "total": 3
+ },
+ "Mike Birbiglia": {
+  "exact": 0,
+  "partial": 0,
+  "total": 3
+ },
+ "Ophira Eisenberg": {
+  "exact": 0,
+  "partial": 0,
+  "total": 3
+ },
+ "Shane Torres": {
+  "exact": 0,
+  "partial": 0,
+  "total": 3
+ },
+ "Shelby Fero": {
+  "exact": 0,
+  "partial": 0,
+  "total": 3
+ },
+ "Tig Notaro": {
+  "exact": 0,
+  "partial": 0,
+  "total": 3
+ },
+ "Ashley Ray": {
+  "exact": 0,
+  "partial": 0,
+  "total": 2
+ },
+ "Charla Lauriston": {
+  "exact": 0,
+  "partial": 0,
+  "total": 2
+ },
+ "Demi Adejuyigbe": {
+  "exact": 0,
+  "partial": 0,
+  "total": 2
+ },
+ "Firoozeh Dumas": {
+  "exact": 0,
+  "partial": 0,
+  "total": 2
+ },
+ "Janelle James": {
+  "exact": 0,
+  "partial": 0,
+  "total": 2
+ },
+ "Karen Grigsby Bates": {
+  "exact": 0,
+  "partial": 0,
+  "total": 2
+ },
+ "Ken Rudin": {
+  "exact": 0,
+  "partial": 0,
+  "total": 2
+ },
+ "Moshe Kasher": {
+  "exact": 0,
+  "partial": 0,
+  "total": 2
+ },
+ "Neko Case": {
+  "exact": 0,
+  "partial": 0,
+  "total": 2
+ },
+ "Rashawn Scott": {
+  "exact": 0,
+  "partial": 0,
+  "total": 2
+ },
+ "Tracy Clayton": {
+  "exact": 0,
+  "partial": 1,
+  "total": 2
+ },
+ "Zach Zimmerman": {
+  "exact": 0,
+  "partial": 0,
+  "total": 2
+ },
+ "Alex Edelman": {
+  "exact": 0,
+  "partial": 0,
+  "total": 1
+ },
+ "Alexandra Petri": {
+  "exact": 0,
+  "partial": 0,
+  "total": 1
+ },
+ "Alison Leiby": {
+  "exact": 0,
+  "partial": 0,
+  "total": 1
+ },
+ "Annie Rauwerda": {
+  "exact": 0,
+  "partial": 0,
+  "total": 1
+ },
+ "Aparna Nancherla": {
+  "exact": 0,
+  "partial": 0,
+  "total": 1
+ },
+ "Atsuko Okatsuka": {
+  "exact": 0,
+  "partial": 0,
+  "total": 1
+ },
+ "Beth Stelling": {
+  "exact": 0,
+  "partial": 0,
+  "total": 1
+ },
+ "Cindy Chupack": {
+  "exact": 0,
+  "partial": 0,
+  "total": 1
+ },
+ "Claudia Perry": {
+  "exact": 0,
+  "partial": 0,
+  "total": 1
+ },
+ "Drew Carey": {
+  "exact": 0,
+  "partial": 0,
+  "total": 1
+ },
+ "Fortune Feimster": {
+  "exact": 0,
+  "partial": 0,
+  "total": 1
+ },
+ "Gianmarco Soresi": {
+  "exact": 0,
+  "partial": 0,
+  "total": 1
+ },
+ "Gina Brillon": {
+  "exact": 0,
+  "partial": 0,
+  "total": 1
+ },
+ "Hannibal Buress": {
+  "exact": 0,
+  "partial": 0,
+  "total": 1
+ },
+ "Iliza Shlesinger": {
+  "exact": 0,
+  "partial": 0,
+  "total": 1
+ },
+ "Jason Isbell": {
+  "exact": 0,
+  "partial": 0,
+  "total": 1
+ },
+ "Jeff Garlin": {
+  "exact": 0,
+  "partial": 0,
+  "total": 1
+ },
+ "Joanna Hausmann": {
+  "exact": 0,
+  "partial": 0,
+  "total": 1
+ },
+ "John Hodgman": {
+  "exact": 0,
+  "partial": 0,
+  "total": 1
+ },
+ "KC Shornima": {
+  "exact": 0,
+  "partial": 0,
+  "total": 1
+ },
+ "Ken Jennings": {
+  "exact": 0,
+  "partial": 0,
+  "total": 1
+ },
+ "Liz Miele": {
+  "exact": 0,
+  "partial": 0,
+  "total": 1
+ },
+ "Marina Franklin": {
+  "exact": 0,
+  "partial": 0,
+  "total": 1
+ },
+ "Meredith Scardino": {
+  "exact": 0,
+  "partial": 0,
+  "total": 1
+ },
+ "Nick Hancock": {
+  "exact": 0,
+  "partial": 0,
+  "total": 1
+ },
+ "Paula Pell": {
+  "exact": 0,
+  "partial": 0,
+  "total": 1
+ },
+ "Phoebe Robinson": {
+  "exact": 0,
+  "partial": 0,
+  "total": 1
+ },
+ "Rachel Feinstein": {
+  "exact": 0,
+  "partial": 0,
+  "total": 1
+ },
+ "Rekha Shankar": {
+  "exact": 0,
+  "partial": 0,
+  "total": 1
+ },
+ "Reza Aslan": {
+  "exact": 0,
+  "partial": 0,
+  "total": 1
+ },
+ "River Butcher": {
+  "exact": 0,
+  "partial": 0,
+  "total": 1
+ },
+ "Robby Hoffman": {
+  "exact": 0,
+  "partial": 0,
+  "total": 1
+ },
+ "Rosie Perez": {
+  "exact": 0,
+  "partial": 1,
+  "total": 1
+ },
+ "Sam Rocha": {
+  "exact": 0,
+  "partial": 0,
+  "total": 1
+ },
+ "Shannon O'Neill": {
+  "exact": 0,
+  "partial": 0,
+  "total": 1
+ },
+ "Simon Amstell": {
+  "exact": 0,
+  "partial": 0,
+  "total": 1
+ },
+ "Sureni Weerasekera": {
+  "exact": 0,
+  "partial": 0,
+  "total": 1
+ },
+ "Yassir Lester": {
+  "exact": 0,
+  "partial": 0,
+  "total": 1
+ }
+}

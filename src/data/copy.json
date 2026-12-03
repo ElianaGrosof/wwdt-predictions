@@ -1,0 +1,536 @@
+{
+  "title": "From Joke to Headline",
+  "description": "Almost every prediction on the NPR radio news quiz Wait Wait... Don’t Tell Me! is a joke. A few came true. Can you tell which ones?",
+  "dek": "Almost every prediction on the NPR radio news quiz *Wait Wait... Don’t Tell Me!* is a joke. But some jokes reveal the truth. {br} {br} **Can you tell which ones?**",
+  "byline": "Eliana Grosof",
+  "labels": {
+    "exact": "Exact or close",
+    "partial": "Partially correct",
+    "none": "No match",
+    "took": "Took",
+    "came_true": "Came true:",
+    "later": "later",
+    "average": "Average:",
+    "days": "days",
+    "audio_unavailable": "Audio unavailable"
+  },
+  "popup": {
+    "same_day": "same day",
+    "more": "More details",
+    "close": "Close",
+    "ticks": "1 mo, 1 yr, 5 yrs, 10 yrs, 25 yrs"
+  },
+  "details": {
+    "category": "Category",
+    "match": "How close",
+    "predicted": "Estimated taping date",
+    "happened": "Happened",
+    "between": "Time between",
+    "exact_close": "Exact or close",
+    "partial": "Partially correct",
+    "question": "Question",
+    "prediction": "Prediction",
+    "what_happened": "What happened?",
+    "sources": "Sources",
+    "close": "Close details"
+  },
+  "body": [
+    {
+      "type": "text",
+      "value": "At the end of the NPR news quiz *Wait Wait… Don’t Tell Me!*, the host {play:intro-question} Peter Sagal asks three panelists to make a prediction about the future. Sagal has asked everything from “How will we be wasting our time ten years from now?” to “What will be the next thing renovated at the White House?” on topics such as elections, technology, and celebrities. The show ends each week with the scorekeeper {play:closing-line} promising that “If any of that happens, we’ll ask you about it on *Wait Wait… Don’t Tell Me!*”"
+    },
+    {
+      "type": "text",
+      "value": "Each prediction is the panelist’s best joke in response to that week’s question."
+    },
+    {
+      "type": "text",
+      "value": "I collected **3,554** predictions from **1,186** episodes that aired between January 2000 and November 2026. I was able to check **3,315** against public information available on the internet."
+    },
+    {
+      "type": "opener",
+      "value": {
+        "ask": "Did this prediction come true?",
+        "yes": "Came true",
+        "no": "Never happened",
+        "hint": "Answer to keep reading",
+        "asked": "Host asked,",
+        "answered": "answered",
+        "stamp_label": "This prediction",
+        "stamp_yes": "Came true",
+        "stamp_no": "Never happened",
+        "guessed": "You guessed",
+        "bridge": "Here’s another one!",
+        "bridge_note": "",
+        "sources_label": "Sources:",
+        "skip": "Skip quiz",
+        "lock": "Answer to keep reading",
+        "coming_soon": "Audio unavailable",
+        "questions": [
+          {
+            "id": "2004-07-17",
+            "aired": "July 17, 2004",
+            "came_true": "no",
+            "question": "Now panel, what will Martha Stewart do to pass her five months in the federal penitentiary?",
+            "panelist": "Panelist Charlie Pierce",
+            "prediction": "Yummy muffins for the parole board: quick snacks you can make in only three to five months.",
+            "wait": "",
+            "explanation": "",
+            "sources": "",
+            "after": "Unfortunately, Martha Stewart never made muffins for the parole board, like the vast majority (92%) of the predictions."
+          },
+          {
+            "id": "2018-02-10",
+            "aired": "February 10, 2018",
+            "came_true": "yes",
+            "question": "Now panel, what is the next thing we will blast into space?",
+            "panelist": "Panelist Amy Dickinson",
+            "prediction": "So they put the Tesla and a mannequin? … So they’re going to send, like, a woman that can — like a female mannequin up there… so that somebody can ask for some directions now and then.",
+            "wait": "4 years, 9 months, 8 days later",
+            "explanation": "In March 2019, SpaceX flew a test mannequin named Ripley, after the heroine of “Alien.” Then on November 16, 2022, NASA’s Artemis I launched two female manikin torsos, Helga and Zohar, on a 25-day flight — nobody asked them for directions.",
+            "sources": "[Space.com](https://www.space.com/spacex-crew-dragon-dummy-called-ripley.html) [NASA](https://www.nasa.gov/image-article/orion-manikins-return-from-artemis-i-mission/) [NASA (PDF)](https://www.nasa.gov/wp-content/uploads/2016/05/nac_ccp_status_may_2019_final_002.pdf?emrc=2e4894)"
+          }
+        ]
+      }
+    },
+    {
+      "type": "bigtext",
+      "value": "I tested **3,315** predictions. **257** happened or sort of happened."
+    },
+    {
+      "type": "minorhead",
+      "value": "I divided the predictions into two types."
+    },
+    {
+      "type": "definitions",
+      "value": {
+        "exact_stat": "2.5%",
+        "exact_label": "are exact or close matches.",
+        "exact": "The event predicted happened as stated, maybe with a detail or two off. In other words, if anyone argued about it, I would be able to defend myself.",
+        "partial_stat": "5.3%",
+        "partial_label": "are partially correct.",
+        "partial": "The joke prediction’s specific, funny idea came true, just not quite the way the panelist said it: {bullet} someone else did it, a recognizable version of it happened, or the subtext of the punchline came true. {bullet} it had to make you think “ha, they called it,” → so I didn’t count it if only the obvious setup came true, it was going to happen anyway, or it took a chain of reasoning to connect.",
+        "partial_note": "You can find more {partial}partially correct{/partial} predictions if you search harder. **When I went back and searched every miss again, the partially correct matches more than doubled.** The exact or close matches increased just a little bit: they went from 1.6% to 2.5% of the predictions."
+      }
+    },
+    {
+      "type": "zoomscatter",
+      "value": {
+        "y_label": "Time until it came true",
+        "x_label": "When the prediction aired",
+        "readout": "Showing waits up to",
+        "count_of": "of",
+        "count_label": "predictions shown",
+        "hint": "Drag the dot, click the bar, or use the arrow keys to zoom yourself.",
+        "steps": [
+          {
+            "view": "all",
+            "zoom": "week",
+            "highlight1": "2003-03-22 | Roy Blount | The war shrinks the Oscars",
+            "highlight2": "",
+            "place1": "ur",
+            "text": "The fastest predictions came true (or partially true) within days. {bullet} 🎬 The war-shadowed 2003 Oscars drew a record-low audience just **2 days** after a panelist joked about it."
+          },
+          {
+            "view": "all",
+            "zoom": "month",
+            "highlight1": "",
+            "highlight2": "2020-12-12 | Adam Burke | Fauci vaccinates Santa",
+            "place1": "ur",
+            "text": "🎅 **9 days** after another panelist hoped Santa would get the COVID vaccine, Dr. Fauci told kids he’d flown to the North Pole and vaccinated Santa himself."
+          },
+          {
+            "view": "longest",
+            "zoom": "longest",
+            "highlight1": "2006-06-03 | Brangelina’s baby changes name upon coming of age",
+            "place1": "lr",
+            "text": "👶 A 2006 prediction came true after ***eighteen years*** (appropriately!) when Brangelina’s baby changed her name."
+          },
+          {
+            "view": "longest",
+            "zoom": "longest",
+            "highlight2": "2000-06-03 | Roxanne Roberts | Royal Navy chief gets tossed out",
+            "place2": "ur",
+            "text": "The longest wait was **25 years**. {bullet} ⚓ In **2000**, a panelist joked that the **head of the Royal Navy would be tossed out of office** for body surfing on the Thames. {bullet} In 2025, he was sacked over misconduct, a rare disgrace for the Navy’s top officer."
+          },
+          {
+            "view": "all",
+            "zoom": "months",
+            "highlight1": "2019-05-25 | Tom Papa | Toy Story got hit with #MeToo controversy",
+            "place1": "lr",
+            "highlight2": "2018-11-10 | Paula Poundstone | Cheese bacteria also enjoy audio books.",
+            "place2": "ul",
+            "text": "Some of the weirdest events took place **one week** to **six months** after taping. {bullet} 🚙 “Toy Story” got **“#MeToo’d”** {bullet} 🧀 We learned that “Cheese bacteria also enjoy audio books” (or at least are quite sensitive to sound) after Swiss scientists found that **Emmental cheese tastes different depending on the music** you play."
+          },
+          {
+            "view": "all",
+            "zoom": "years",
+            "highlight2": "2000-10-21 | Roxanne Roberts | Virtual basic training, double-click push-ups, and online drill sergeants.",
+            "place2": "lr",
+            "text": "Funny **predictions-gone-right** didn’t restrict themselves to certain timeframes. {br} {br} 🇺🇲 A panelist predicted that the Army would modernize with virtual basic training, and about **20 months later** the Army released a recruiting video game, *America’s Army*, on July 4, 2002."
+          },
+          {
+            "view": "median",
+            "group": "all",
+            "zoom": "longest",
+            "text": "Across all 257 predictions, **half came true within about 32 months**, a little over two and a half years."
+          },
+          {
+            "view": "median",
+            "group": "exact",
+            "zoom": "longest",
+            "text": "{exact}Exact or close predictions{/exact} came true a little faster: half happened within **29 months**, about two and a half years."
+          },
+          {
+            "view": "median",
+            "group": "partial",
+            "zoom": "longest",
+            "text": "{partial}Partially correct predictions{/partial} took a little longer: half within **34 months**, nearly three years."
+          },
+          {
+            "view": "mode",
+            "zoom": "month",
+            "text": "The most common wait was also one of the shortest: **23** predictions, about **1 in 11**, came true within **15 days** of taping.",
+            "mode_label": "{n} predictions"
+          },
+          {
+            "view": "tail",
+            "zoom": "longest",
+            "tail_label": "{n} predictions took more than two years",
+            "text": "That quick burst is the exception, though: **155** predictions took more than two years to come true."
+          },
+          {
+            "view": "all",
+            "zoom": "all",
+            "wide": "yes"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Minorhead",
+      "value": "Yes!"
+    },
+    {
+      "type": "topiclanes",
+      "value": {
+        "title": "So, which topics did the questions cover?",
+        "minorhead": "Each bar represents a prediction that came true (at least partially), sorted by topic.",
+        "scroll_hint": "Each line stretches **from when the prediction was made** to **when it came true**.",
+        "lanes_note": "Each bar runs from when a prediction was made to the day it came true.",
+        "merged": "Politics",
+        "merge": "Elections & Campaigns | Government & Political Figures",
+        "median": "Median wait:",
+        "filter_label": "Show:",
+        "filter_all": "All",
+        "filter_exact": "Exact or close",
+        "filter_partial": "Partially correct",
+        "topic_filter_label": "Topics:",
+        "topic_all": "All topics",
+        "steps": [
+          {
+            "view": "merged",
+            "text": "**81** joke-predictions were about **politics** – the most of any category."
+          },
+          {
+            "view": "focus",
+            "text": "But when I looked closer, I noticed something odd:"
+          },
+          {
+            "view": "politics",
+            "only": "Elections",
+            "wait": "within 6 months",
+            "text": "**Election-related predictions came true fast.** Half of the 23 came true within **about six months** (the median wait was 182 days). {br} {br} Each line stretches **from when the prediction was made** to **when it came true**."
+          },
+          {
+            "view": "politics",
+            "only": "Government & Politicians",
+            "wait": "over 3.7 years",
+            "text": "Whereas predictions about government and political figures took years to come true. The median wait for those 58 was **about 3.7 years**."
+          },
+          {
+            "view": "split",
+            "text": "Pulled apart, the difference shows."
+          },
+          {
+            "view": "split",
+            "topic": "Elections",
+            "wait": "over 5 years",
+            "text": "Only **4** of the 23 election predictions (**17%**) took more than five years. The only one that was an exact or close match was when a panelist correctly predicted that 🎉 Howard Dean would **reenact his original scream.**"
+          },
+          {
+            "view": "split",
+            "topic": "Elections | Government & Politicians",
+            "wait": "over 5 years",
+            "text": "For government and political figures, 41% did, **24** of the 58. {br} {br} 🏦A fun example is when Obama *did* end up creating a hall of unfinished work **13 years** after a panelist predicted it."
+          },
+          {
+            "view": "bars",
+            "text": "From here on, I divide politics into two topics: **Elections**, and **Government & Politicians**."
+          },
+          {
+            "view": "topic_focus",
+            "topic": "Sports",
+            "text": "After elections, **Sports** predictions came true the fastest."
+          },
+          {
+            "view": "topic",
+            "show": "all",
+            "wait": "within 11 months",
+            "text": "**Half** of all 17 came true within about 11 months (the **median wait was just under a year**)."
+          },
+          {
+            "view": "topic",
+            "show": "exact",
+            "wait": "within 1 month",
+            "text": "**3 of the 6** predictions that definitively came true happened within a month (the median wait was 45 days). {br} {br} ⚾For example, a panelist correctly predicted that the **Yankees would lose a game** in the 2000 World Series."
+          },
+          {
+            "view": "topic",
+            "show": "all",
+            "highlight": "Michael Phelps races a shark",
+            "text": "But a few took years: {bullet} 🦈 The slowest sport prediction, Michael Phelps racing a shark, took almost **17 years**."
+          },
+          {
+            "view": "bars",
+            "text": "Now for the slowest **topic**."
+          },
+          {
+            "view": "topic_focus",
+            "topic": "Media & Celebrity",
+            "text": "It’s **Media & Celebrity**, which also had the most predictions."
+          },
+          {
+            "view": "topic",
+            "show": "exact",
+            "text": "**16** of the **62** predictions were {exact}exact or close{/exact}. {br} {br} The **median wait** for these 16 was about **6.9 years**, and **10** took more than **five** years."
+          },
+          {
+            "view": "topic",
+            "show": "exact",
+            "wait": "within 1 month",
+            "text": "Only **1** came true within a month: {bullet} 🎤 *\"Baby, It's Cold Outside\"* got a rewrite to *“Baby, There’s Mold Inside”*."
+          },
+          {
+            "view": "topic",
+            "show": "exact",
+            "highlight": "AARP sponsors a Rolling Stones tour",
+            "text": "🎸Roxanne Roberts’s “AARP sponsors a **Rolling Stones** tour” took **21.5 years**."
+          },
+          {
+            "view": "topic",
+            "show": "all",
+            "wait": "over 5 years",
+            "text": "When we include the partially correct predictions, the **median wait for all 62 was about 5.1 years**, and 31 took more than five years."
+          },
+          {
+            "view": "topic",
+            "show": "all",
+            "highlight": "MTV's median viewer hits middle age",
+            "text": "🧓 “MTV’s median viewer hits middle age,” took just over **24 years**."
+          },
+          {
+            "view": "bars"
+          },
+          {
+            "view": "lanes"
+          }
+        ],
+        "names": [
+          {
+            "from": "Elections & Campaigns",
+            "to": "Elections"
+          },
+          {
+            "from": "Government & Political Figures",
+            "to": "Government & Politicians"
+          },
+          {
+            "from": "Entertainment, Media & Celebrity",
+            "to": "Media & Celebrity"
+          },
+          {
+            "from": "Business, Brands & Consumer Products",
+            "to": "Brands & Consumer Products"
+          },
+          {
+            "from": "Lifestyle",
+            "to": "Lifestyle & Everyday Trends"
+          },
+          {
+            "from": "Science, Health, Space & Nature",
+            "to": "Science & Health"
+          },
+          {
+            "from": "Sports & Olympics",
+            "to": "Sports"
+          },
+          {
+            "from": "Technology & Internet",
+            "to": "Technology"
+          }
+        ]
+      }
+    },
+    {
+      "type": "quiz",
+      "value": {
+        "title": "Your turn: which predictions came true?",
+        "ask": "Which panelist called it?",
+        "count": "10",
+        "aired": "Aired",
+        "question": "Question",
+        "of": "of",
+        "score": "Score",
+        "right": "Right!",
+        "wrong": "Not quite. That one never happened.",
+        "two_true": "Two of these came true.",
+        "all_true": "All of these came true.",
+        "stamp_true": "Came true!",
+        "stamp_partial": "Partly true!",
+        "stamp_none": "Never happened",
+        "tag_true": "Came true,",
+        "tag_partial": "Partly came true,",
+        "later": "later",
+        "prediction": "’s prediction",
+        "next": "Next question →",
+        "back": "← Back",
+        "finish": "See your score →",
+        "final": "Final score",
+        "play_again": "Play again",
+        "coming_soon": "Audio unavailable",
+        "end_high": "You belong on the panel.",
+        "end_good": "Better than most panelists.",
+        "end_mid": "About as good as the panel.",
+        "end_low": "Don’t quit your day job. Neither did they.",
+        "exclude": [
+          "2018-02-10"
+        ]
+      }
+    },
+    {
+      "type": "timelinetable",
+      "value": {
+        "title": "Want to explore more?",
+        "sub": "Here is every prediction that came true, at least in part, in the order it was made. Each bar shows how long it took. Hover over a row to preview it, and click it for the whole story.",
+        "pick_topic": "Pick a topic:",
+        "pick_match": "Or by",
+        "exact": "Exact or close",
+        "partial": "Partially correct",
+        "made": "Made",
+        "prediction": "Prediction",
+        "scale_end": "10 yrs",
+        "note": "Bars run from 0 to 10 years. The 40 predictions that took longer run to the edge with a pointed end."
+      }
+    },
+    {
+      "type": "subhead",
+      "value": "How I did this"
+    },
+    {
+      "type": "minorhead",
+      "value": "Where the predictions came from"
+    },
+    {
+      "type": "text",
+      "value": "I started with [Wait Wait Stats](https://stats.wwdt.me), Linh Pham’s fan-run database of every episode, which lists each show’s prediction question. To get the panelists’ answers, I needed a transcript or a recording of every episode."
+    },
+    {
+      "type": "text",
+      "value": "From 2012 on, NPR’s own transcripts did most of the work. Public radio stations repost them on their websites, so I pulled them from there. When a transcript was blank or cut off, I used a machine transcript from Podscripts (six episodes) or transcribed NPR’s audio myself (three episodes)."
+    },
+    {
+      "type": "text",
+      "value": "Before 2012 there are no transcripts, so I pulled the audio. Shows from 2000 to 2005 come from a fan-made collection on the [Internet Archive](https://archive.org/details/wait-wait-2000-2005), and shows from 2006 to 2011 come straight from NPR’s audio server. For many episodes I could download just the last segment, which is where the predictions are."
+    },
+    {
+      "type": "text",
+      "value": "Many of the older files are in RealMedia, a format from the early days of internet radio. Some of the converted copies were corrupt or only a few seconds long, so I went back to the original files or found replacements on NPR’s server."
+    },
+    {
+      "type": "text",
+      "value": "I transcribed about 570 episodes on my laptop with Whisper, a free speech-to-text model. Claude agents then pulled out the question and the three answers from each transcript, and a second set of agents checked every answer against the question and the panelists on that week’s show. I went through the shaky ones myself."
+    },
+    {
+      "type": "text",
+      "value": "Machine transcription isn’t perfect, and a few answers still have a word or two marked “unclear.” I kept a prediction whenever its main idea came through."
+    },
+    {
+      "type": "minorhead",
+      "value": "What’s missing"
+    },
+    {
+      "type": "text",
+      "value": "The show premiered on January 3, 1998, but I couldn’t find any audio or transcripts from its first two years. NPR’s online archive for 1998 and 1999 used an old RealAudio link format that nobody has worked out, which is why the Internet Archive’s collection starts in 2000."
+    },
+    {
+      "type": "text",
+      "value": "The only known copies came privately from NPR. Linh Pham got them from NPR’s Rights and Permissions group, and it took months. There’s no sign he’s allowed to share them, and NPR’s transcripts for the show start much later."
+    },
+    {
+      "type": "text",
+      "value": "Of those 104 Saturdays, about 90 probably had a prediction segment, since some were best-of repeats and some early shows skipped it. At three predictions a show, that’s roughly 270 predictions. Treat that as a rough number, because the format was still settling in 1998."
+    },
+    {
+      "type": "text",
+      "value": "Four later episodes are missing, too: January 1 and January 8, 2000; December 8, 2001; and January 3, 2004. Wait Wait Stats has their questions, but I couldn’t find audio of the answers."
+    },
+    {
+      "type": "text",
+      "value": "All told, I’m probably missing about **94 episodes and 280 predictions**, around 7% of the full run. Almost all of that is the first two years."
+    },
+    {
+      "type": "text",
+      "value": "The other Saturdays I skipped aren’t missing data. They were best-of or repeat episodes, or shows without a prediction segment. Three shows aired fewer than three predictions (January 23, 2016; October 27, 2018; and March 23, 2024), so nothing is missing there either."
+    },
+    {
+      "type": "minorhead",
+      "value": "Deciding what came true"
+    },
+    {
+      "type": "text",
+      "value": "For every prediction, Claude agents searched news archives, official records and other sources for anything that resembled what the panelist described. A separate agent checked each match against its sources, and the cases they disagreed on went to a stronger model. Then I went through the matches myself and made the final call."
+    },
+    {
+      "type": "text",
+      "value": "The line between “kinda” and “absolutely does not count” is surprisingly thin. It was just me and my army of robots making the calls, and I mostly went off vibes and what would be funny to put in this story. Given that, **this dataset is not rigorous** from a “yep, they called it” point of view."
+    },
+    {
+      "type": "text",
+      "value": "“No match” doesn’t mean something never happened. It means I didn’t find it. I also left out 239 predictions that can’t be judged yet or weren’t really predictions."
+    },
+    {
+      "type": "text",
+      "value": "The point of this essay was to point out examples of stuff that ended up happening in some form or another, even though it was said as a joke. If you think I got one wrong, argue with me! I welcome it."
+    },
+    {
+      "type": "minorhead",
+      "value": "Counting the days"
+    },
+    {
+      "type": "text",
+      "value": "For each prediction that came true at least in part, I counted calendar days from the estimated taping date to the date it came true. The show tapes before it airs, so I used the Friday before broadcast for episodes that aired before May 14, 2005, and the Thursday before for episodes that aired on or after that date. Individual tapings can differ."
+    },
+    {
+      "type": "text",
+      "value": "If the outcome record listed several dates, I used the first one. For month-only dates I used the 15th, and for year-only dates I used July 1. The scatterplots show the original air date on the horizontal axis."
+    },
+    {
+      "type": "text",
+      "value": "Sources for the taping schedule: [early studio schedule](https://lasvegassun.com/news/2002/oct/03/carry-that-wait-npr-loosens-up-with-popular-quiz-s/), [May 2005 transition](https://reports.wwdt.me/shows/show-notes), [Thursday tapings](https://www.kqed.org/about/4343/interview-peter-sagal)."
+    },
+    {
+      "type": "minorhead",
+      "value": "What this isn’t"
+    },
+    {
+      "type": "text",
+      "value": "My research for this went into design and interactive storytelling, and into seeing what I could get done with AI agents in November 2026. It didn’t go into “what is a prediction.”"
+    },
+    {
+      "type": "text",
+      "value": "That’s a whole, fascinating rabbit hole of its own that I invite you to go down, whether it’s based on scientific investigation, vibes, or Kalshi predictions."
+    }
+  ],
+  "footer": "Data: 3,554 prediction rows from *Wait Wait… Don’t Tell Me!*, 2000–2026, each checked against news and public records. Predictions that can’t be judged yet, or weren’t really predictions, are excluded."
+}
