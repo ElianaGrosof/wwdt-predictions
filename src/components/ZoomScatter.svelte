@@ -26,7 +26,7 @@
 	 *                rest, and labels the outline. The outline fades in once the camera arrives. Words:
 	 *                  tail_label: {n} predictions took more than two years   ("no" hides the label)
 	 *     (the last card always shows every dot in full color)
- *     zoom: month | week | months | years | all | longest   which stop this card zooms to
+	 *     zoom: month | week | months | years | all | longest   which stop this card zooms to
 	 *                                           (longest = framed around the slowest prediction, with headroom)
 	 *     stop_label: …                         optional: rename the stop on the zoom bar
 	 *     highlight1 / highlight2: YYYY-MM-DD | Panelist | label text
@@ -69,7 +69,9 @@
 	const pc = createPopup({ pageFlow: true });
 	// legend filter: null = both kinds, or "exact" / "partial" to show only that kind
 	let filter = $state(null);
-	const total = $derived(filter ? matches.filter((d) => d.group === filter).length : matches.length);
+	const total = $derived(
+		filter ? matches.filter((d) => d.group === filter).length : matches.length
+	);
 	let dotSel = $state.raw(null); // the d3 selection of dots, for marking the one that's open
 	let phone = $state(false);
 	$effect(() => {
@@ -121,11 +123,17 @@
 		if (!sectionEl || !stepsEl) return;
 		const cs = getComputedStyle(sectionEl);
 		const gap = parseFloat(cs.columnGap) || 0;
-		const content = sectionEl.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+		const content =
+			sectionEl.clientWidth -
+			parseFloat(cs.paddingLeft) -
+			parseFloat(cs.paddingRight);
 		const sr = stepsEl.getBoundingClientRect();
 		const vw = document.documentElement.clientWidth;
 		const pad = Math.max(16, vw * 0.025);
-		wideBox = { left: sr.left - pad + sr.width + gap, right: Math.max(0, vw - pad - (sr.left + content)) };
+		wideBox = {
+			left: sr.left - pad + sr.width + gap,
+			right: Math.max(0, vw - pad - (sr.left + content))
+		};
 	}
 	$effect(() => {
 		if (!wide) return;
@@ -147,16 +155,27 @@
 	const stops = $derived(
 		steps.map((s) => {
 			const z = ZOOMS[s.zoom] || ZOOMS.all;
-			return { hi: z.hi, label: s.stop_label || z.label, mark: z.mark !== false };
+			return {
+				hi: z.hi,
+				label: s.stop_label || z.label,
+				mark: z.mark !== false
+			};
 		})
 	);
 	// the zoom bar shows one notch per distinct zoom level; clicking or snapping to it goes to the
 	// FIRST step with that zoom (its label and stop_label come from that step too)
-	const levels = $derived(stops.map((s, i) => ({ ...s, step: i })).filter((s, i) => stops.findIndex((t) => t.hi === s.hi) === i));
+	const levels = $derived(
+		stops
+			.map((s, i) => ({ ...s, step: i }))
+			.filter((s, i) => stops.findIndex((t) => t.hi === s.hi) === i)
+	);
 	// where each stop sits on the zoom bar (log scale from the smallest stop to the largest, whatever the step order)
 	const stopLo = $derived(Math.min(...stops.map((s) => s.hi)));
 	const stopHi = $derived(Math.max(...stops.map((s) => s.hi)));
-	const notchX = (h) => (gaugeW && stopHi > stopLo ? (Math.log(h / stopLo) / Math.log(stopHi / stopLo)) * gaugeW : 0);
+	const notchX = (h) =>
+		gaugeW && stopHi > stopLo
+			? (Math.log(h / stopLo) / Math.log(stopHi / stopLo)) * gaugeW
+			: 0;
 
 	onMount(() => {
 		const Y = 365.25,
@@ -168,26 +187,50 @@
 					const raw = s["highlight" + k];
 					if (!raw) return null;
 					const h = findHighlight(raw, matches);
-					const side = ["ul", "ur", "ll", "lr"].includes((s["place" + k] || "").trim()) ? s["place" + k].trim() : null;
+					const side = ["ul", "ur", "ll", "lr"].includes(
+						(s["place" + k] || "").trim()
+					)
+						? s["place" + k].trim()
+						: null;
 					return h ? { ...h, side } : null;
 				})
 				.filter(Boolean);
 			const view = (s.view || "").trim();
-			const group = ["exact", "partial"].includes((s.group || "").trim()) ? s.group.trim() : "all";
+			const group = ["exact", "partial"].includes((s.group || "").trim())
+				? s.group.trim()
+				: "all";
 			let cue = null;
 			if (s.cue && s.cue_dot) {
 				const h = findHighlight(s.cue_dot, matches);
 				const cp = (s.cue_place || "").trim();
 				const hide = parseFloat(s.cue_hide);
-				if (h) cue = { d: h.d, text: s.cue.trim(), side: ["ul", "ur", "ll", "lr"].includes(cp) ? cp : null, hide: hide > 0 ? hide : 0 };
+				if (h)
+					cue = {
+						d: h.d,
+						text: s.cue.trim(),
+						side: ["ul", "ur", "ll", "lr"].includes(cp) ? cp : null,
+						hide: hide > 0 ? hide : 0
+					};
 			}
 			const tailRaw = (s.tail_label || "").trim();
 			// tail_label: on a mode step, the optional arrow's words (off unless written); on a tail step, the outline's label
 			const words = {
 				mode: (s.mode_label || "").trim() || "{n} predictions",
-				tail: /^(no|none|false|0)$/i.test(tailRaw) ? "" : tailRaw || (view === "tail" ? "{n} predictions took more than two years" : "")
+				tail: /^(no|none|false|0)$/i.test(tailRaw)
+					? ""
+					: tailRaw ||
+						(view === "tail" ? "{n} predictions took more than two years" : "")
 			};
-			return { hi: z.hi, label: s.stop_label || z.label, notes, view, group, cue, words, wide: yes(s.wide) };
+			return {
+				hi: z.hi,
+				label: s.stop_label || z.label,
+				notes,
+				view,
+				group,
+				cue,
+				words,
+				wide: yes(s.wide)
+			};
 		});
 		if (!STOPS.length) return;
 		const MIN = d3.min(STOPS, (s) => s.hi),
@@ -216,7 +259,13 @@
 			[15 * Y, "15 yrs", Infinity, Infinity, true],
 			[20 * Y, "20 yrs", Infinity, Infinity, true],
 			[25 * Y, "25 yrs", Infinity, Infinity, true]
-		].map(([v, label, fs, fe, landmark]) => ({ v, label, fs, fe, landmark: !!landmark }));
+		].map(([v, label, fs, fe, landmark]) => ({
+			v,
+			label,
+			fs,
+			fe,
+			landmark: !!landmark
+		}));
 
 		const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 		const DUR = 1400,
@@ -227,10 +276,16 @@
 			.select(chartEl)
 			.append("svg")
 			.attr("role", "img")
-			.attr("aria-label", "Scatter plot of when each prediction aired against how long it took to come true");
+			.attr(
+				"aria-label",
+				"Scatter plot of when each prediction aired against how long it took to come true"
+			);
 		const uid = "zs" + Math.random().toString(36).slice(2, 8);
 		const defs = svg.append("defs");
-		const clip = defs.append("clipPath").attr("id", uid + "-clip").append("rect");
+		const clip = defs
+			.append("clipPath")
+			.attr("id", uid + "-clip")
+			.append("rect");
 		defs
 			.append("marker")
 			.attr("id", uid + "-arrow")
@@ -246,21 +301,37 @@
 		const gY = svg.append("g");
 		const gX = svg.append("g").attr("class", "xaxis");
 		const yTitle = svg.append("text").attr("class", "axis-title").text(y_label);
-		const xTitle = svg.append("text").attr("class", "axis-title").attr("text-anchor", "middle").text(x_label);
+		const xTitle = svg
+			.append("text")
+			.attr("class", "axis-title")
+			.attr("text-anchor", "middle")
+			.text(x_label);
 		const gDots = svg.append("g").attr("clip-path", `url(#${uid}-clip)`);
 		const gNotes = svg.append("g");
 
 		// ---------- median lines and the mode circle ----------
 		const MED = {
 			all: d3.median(matches, (d) => d.days),
-			exact: d3.median(matches.filter((d) => d.group === "exact"), (d) => d.days),
-			partial: d3.median(matches.filter((d) => d.group === "partial"), (d) => d.days)
+			exact: d3.median(
+				matches.filter((d) => d.group === "exact"),
+				(d) => d.days
+			),
+			partial: d3.median(
+				matches.filter((d) => d.group === "partial"),
+				(d) => d.days
+			)
 		};
 		// mode: waits rounded into 16-day bins (0–15, 16–31, …); the busiest bin, exact and partial together
 		const MODE_BIN = 16;
-		const bins = d3.rollup(matches, (v) => v.length, (d) => Math.floor(d.days / MODE_BIN));
+		const bins = d3.rollup(
+			matches,
+			(v) => v.length,
+			(d) => Math.floor(d.days / MODE_BIN)
+		);
 		const modeBin = d3.greatest(bins, ([, n]) => n)[0];
-		const MODE = matches.filter((d) => Math.floor(d.days / MODE_BIN) === modeBin);
+		const MODE = matches.filter(
+			(d) => Math.floor(d.days / MODE_BIN) === modeBin
+		);
 		const MODE_SET = new Set(MODE);
 		const TAIL_DAYS = 2 * Y; // the long tail the mode card points up at: waits over two years
 		const medLine = svg
@@ -278,7 +349,10 @@
 			.attr("opacity", 0)
 			.attr("pointer-events", "none");
 		// the mode card's words: a count above the circle, and an arrow pointing up off the chart at the long tail
-		const modeG = svg.insert("g", () => gNotes.node()).attr("opacity", 0).attr("pointer-events", "none");
+		const modeG = svg
+			.insert("g", () => gNotes.node())
+			.attr("opacity", 0)
+			.attr("pointer-events", "none");
 		const modeText = modeG.append("text").attr("class", "note halo");
 		const tailG = modeG.append("g");
 		const tailArrow = tailG
@@ -299,7 +373,11 @@
 			.attr("stroke-width", 2.5)
 			.attr("opacity", 0)
 			.attr("pointer-events", "none");
-		const tailLabel = svg.insert("text", () => gNotes.node()).attr("class", "note halo").attr("opacity", 0).attr("pointer-events", "none");
+		const tailLabel = svg
+			.insert("text", () => gNotes.node())
+			.attr("class", "note halo")
+			.attr("opacity", 0)
+			.attr("pointer-events", "none");
 		let modeWords = { mode: "{n} predictions", tail: "" };
 		let tailWords = "{n} predictions took more than two years";
 		let medCur = MED.all;
@@ -307,14 +385,21 @@
 		let W = 0,
 			H = 0;
 		const m = { t: 30, r: 24, b: 62, l: 76 };
-		const x = d3.scaleTime().domain([new Date(2000, 0, 1), new Date(2027, 0, 1)]);
+		const x = d3
+			.scaleTime()
+			.domain([new Date(2000, 0, 1), new Date(2027, 0, 1)]);
 		const y = d3.scaleLinear().domain([0, MIN]);
 		let hi = STOPS[0].hi,
 			stop = 0;
 		// cue_hide: the stop whose cue has already faded out (so a resize doesn't bring it back), and its timer
 		let cueGone = -1,
 			cueTimer = null;
-		const placeMed = () => medLine.attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(medCur)).attr("y2", y(medCur));
+		const placeMed = () =>
+			medLine
+				.attr("x1", m.l)
+				.attr("x2", W - m.r)
+				.attr("y1", y(medCur))
+				.attr("y2", y(medCur));
 		// a smooth outline around every dot in the mode bin: the convex hull of a ring of points
 		// around each dot, so no dot can fall outside it (a pill shape cut off the corner dots)
 		const hullCurve = d3.line().curve(d3.curveCatmullRomClosed.alpha(0.5));
@@ -352,13 +437,21 @@
 				.style("font-size", big + "px")
 				.text((t) => t);
 			// the long tail: an arrow pointing up off the chart, only while those waits are above the axis top
-			const nTail = matches.filter((d) => d.days > TAIL_DAYS && !hidden(d)).length;
+			const nTail = matches.filter(
+				(d) => d.days > TAIL_DAYS && !hidden(d)
+			).length;
 			const showTail = !!modeWords.tail && nTail > 0 && hi < TAIL_DAYS;
 			tailG.attr("display", showTail ? null : "none");
 			if (!showTail) return;
 			const ax = m.l + (W - m.r - m.l) * 0.12,
-				rows = wrap(modeWords.tail.replace("{n}", nTail), Math.max(12, Math.floor((W - m.r - ax - 10) / (big * 0.6))));
-			tailArrow.attr("d", `M${ax},${m.t + 30 + (rows.length - 1) * big * 1.15}L${ax},${m.t - 4}`);
+				rows = wrap(
+					modeWords.tail.replace("{n}", nTail),
+					Math.max(12, Math.floor((W - m.r - ax - 10) / (big * 0.6)))
+				);
+			tailArrow.attr(
+				"d",
+				`M${ax},${m.t + 30 + (rows.length - 1) * big * 1.15}L${ax},${m.t - 4}`
+			);
 			tailText
 				.attr("y", m.t + 24)
 				.selectAll("tspan")
@@ -389,13 +482,23 @@
 			let edge = Infinity;
 			hull.forEach((p, k) => {
 				const q = hull[(k + 1) % hull.length];
-				if ((p[0] - lx) * (q[0] - lx) <= 0 && p[0] !== q[0]) edge = Math.min(edge, p[1] + ((lx - p[0]) / (q[0] - p[0])) * (q[1] - p[1]));
+				if ((p[0] - lx) * (q[0] - lx) <= 0 && p[0] !== q[0])
+					edge = Math.min(
+						edge,
+						p[1] + ((lx - p[0]) / (q[0] - p[0])) * (q[1] - p[1])
+					);
 			});
 			if (!isFinite(edge)) edge = d3.min(hull, (p) => p[1]);
 			// the text starts a little right of where the edge crosses lx, so the sloping line never touches it
 			const tx = lx + 14;
-			const rows = wrap(tailWords.replace("{n}", vis.length), Math.max(12, Math.floor((W - m.r - tx) / (big * 0.6))));
-			const y0 = Math.max(m.t + big, edge - 10 - (rows.length - 1) * big * 1.15);
+			const rows = wrap(
+				tailWords.replace("{n}", vis.length),
+				Math.max(12, Math.floor((W - m.r - tx) / (big * 0.6)))
+			);
+			const y0 = Math.max(
+				m.t + big,
+				edge - 10 - (rows.length - 1) * big * 1.15
+			);
 			tailLabel
 				.attr("y", y0)
 				.selectAll("tspan")
@@ -417,7 +520,9 @@
 		function setExtras(i, animate) {
 			const st = i >= 0 ? STOPS[i] : null;
 			const cueD = st?.cue?.d;
-			dots.attr("r", (d) => (d === cueD ? R * 1.7 : R)).attr("stroke-width", (d) => (d === cueD ? 2 : 1));
+			dots
+				.attr("r", (d) => (d === cueD ? R * 1.7 : R))
+				.attr("stroke-width", (d) => (d === cueD ? 2 : 1));
 			const wantMed = st?.view === "median",
 				wantMode = st?.view === "mode";
 			if (wantMode) {
@@ -431,7 +536,8 @@
 				const target = MED[st.group];
 				if (shown && dur) {
 					const from = medCur;
-					svg.transition("med")
+					svg
+						.transition("med")
 						.duration(600)
 						.ease(d3.easeCubicInOut)
 						.tween("med", () => (t) => {
@@ -443,9 +549,21 @@
 					placeMed();
 				}
 			}
-			medLine.interrupt().transition().duration(dur).attr("opacity", wantMed ? 1 : 0);
-			modeRing.interrupt().transition().duration(dur).attr("opacity", wantMode ? 1 : 0);
-			modeG.interrupt().transition().duration(dur).attr("opacity", wantMode ? 1 : 0);
+			medLine
+				.interrupt()
+				.transition()
+				.duration(dur)
+				.attr("opacity", wantMed ? 1 : 0);
+			modeRing
+				.interrupt()
+				.transition()
+				.duration(dur)
+				.attr("opacity", wantMode ? 1 : 0);
+			modeG
+				.interrupt()
+				.transition()
+				.duration(dur)
+				.attr("opacity", wantMode ? 1 : 0);
 			// the tail outline waits for the camera (goStop fades it in on arrival); anything else hides it
 			if (st?.view === "tail") {
 				tailWords = st.words.tail;
@@ -477,12 +595,19 @@
 			.join((e) => {
 				const g = e.append("g").attr("class", "ytick");
 				g.append("line");
-				g.append("text").attr("text-anchor", "end").attr("dy", "0.32em").classed("landmark", (d) => d.landmark).text((d) => d.label);
+				g.append("text")
+					.attr("text-anchor", "end")
+					.attr("dy", "0.32em")
+					.classed("landmark", (d) => d.landmark)
+					.text((d) => d.label);
 				return g;
 			});
 
-		const ramp = (v, a, b) => (!isFinite(a) ? 1 : Math.max(0, Math.min(1, 1 - (v - a) / (b - a))));
-		const tickOpacity = (t) => ramp(hi, t.fs, t.fe) * Math.max(0, Math.min(1, (y(t.v) - (m.t - 14)) / 26));
+		const ramp = (v, a, b) =>
+			!isFinite(a) ? 1 : Math.max(0, Math.min(1, 1 - (v - a) / (b - a)));
+		const tickOpacity = (t) =>
+			ramp(hi, t.fs, t.fe) *
+			Math.max(0, Math.min(1, (y(t.v) - (m.t - 14)) / 26));
 		// the largest stop below the current zoom: dots at or under it fade, as already shown
 		const prevStop = (h) => {
 			let lo = -1;
@@ -512,7 +637,10 @@
 				yr++;
 				mo = 0;
 			}
-			return (yr === 1 ? "1 year" : yr + " years") + (mo ? `, ${mo} month${mo > 1 ? "s" : ""}` : "");
+			return (
+				(yr === 1 ? "1 year" : yr + " years") +
+				(mo ? `, ${mo} month${mo > 1 ? "s" : ""}` : "")
+			);
 		};
 
 		// one camera frame: everything placed from the current top of the axis
@@ -528,7 +656,9 @@
 				.attr("x1", m.l)
 				.attr("x2", W - m.r)
 				.attr("stroke", COLORS.line)
-				.attr("stroke-opacity", (d) => (d.v === 0 ? 0.8 : !d.label ? 0.12 : d.landmark ? 0.35 : 0.22))
+				.attr("stroke-opacity", (d) =>
+					d.v === 0 ? 0.8 : !d.label ? 0.12 : d.landmark ? 0.35 : 0.22
+				)
 				.attr("stroke-width", (d) => (d.v === 0 ? 1.6 : 1));
 			tickG.select("text").attr("x", m.l - 10);
 			const lo = prevStop(h);
@@ -536,9 +666,12 @@
 			// dots this card points at never fade
 			const keep = st ? st.notes.map((n) => n.d) : [];
 			// median cards show every dot in color (a median card for one group fades the other group)
-			const extra = st && (st.view === "median" || st.view === "mode" || st.view === "tail");
+			const extra =
+				st &&
+				(st.view === "median" || st.view === "mode" || st.view === "tail");
 			// the last card is the overview: every dot in full color
-			const last = wide || stop === STOPS.length - 1 || !!(st && (st.cue || st.wide));
+			const last =
+				wide || stop === STOPS.length - 1 || !!(st && (st.cue || st.wide));
 			// the mode and tail cards fade every dot outside their outline
 			const faded = last
 				? () => false
@@ -547,7 +680,10 @@
 						? (d) => !MODE_SET.has(d)
 						: st.view === "tail"
 							? (d) => !TAIL_SET.has(d)
-							: (d) => st.view === "median" && st.group !== "all" && d.group !== st.group
+							: (d) =>
+									st.view === "median" &&
+									st.group !== "all" &&
+									d.group !== st.group
 					: (d) => d.days <= lo && !keep.includes(d);
 			dots
 				.attr("cy", (d) => y(d.days))
@@ -579,7 +715,11 @@
 			x.range([m.l, W - m.r]);
 			y.range([H - m.b, m.t]);
 			svg.attr("width", W).attr("height", H);
-			clip.attr("x", 0).attr("y", m.t - 8).attr("width", W).attr("height", H - m.b - m.t + 16);
+			clip
+				.attr("x", 0)
+				.attr("y", m.t - 8)
+				.attr("width", W)
+				.attr("height", H - m.b - m.t + 16);
 			yTitle.attr("x", m.l - 8).attr("y", m.t - 14);
 			xTitle.attr("x", (m.l + W - m.r) / 2).attr("y", H - 4);
 			gX.selectAll("g")
@@ -593,7 +733,12 @@
 				.each(function (t) {
 					const g = d3.select(this),
 						px = x(t);
-					g.select("line").attr("x1", px).attr("x2", px).attr("y1", H - m.b).attr("y2", H - m.b + 5).attr("stroke", COLORS.line);
+					g.select("line")
+						.attr("x1", px)
+						.attr("x2", px)
+						.attr("y1", H - m.b)
+						.attr("y2", H - m.b + 5)
+						.attr("stroke", COLORS.line);
 					g.select("text")
 						.attr("x", px)
 						.attr("y", H - m.b + 16)
@@ -622,7 +767,13 @@
 		}
 		function clearNotes() {
 			clearTimeout(cueTimer);
-			gNotes.selectAll(".notegrp").interrupt().transition().duration(150).attr("opacity", 0).remove();
+			gNotes
+				.selectAll(".notegrp")
+				.interrupt()
+				.transition()
+				.duration(150)
+				.attr("opacity", 0)
+				.remove();
 		}
 		function drawNotes(i, animate) {
 			clearTimeout(cueTimer);
@@ -638,13 +789,21 @@
 				const d = n.d,
 					dx = x(d.A) + d.dodge * 2 * R,
 					dy = y(d.days);
-				const quote = n.text || narrow || !n.label ? [] : wrap("“" + n.label + "”", 34);
+				const quote =
+					n.text || narrow || !n.label ? [] : wrap("“" + n.label + "”", 34);
 				const rows = n.text
 					? wrap(n.text, narrow ? 22 : 28).map((t) => ({ t, big: true }))
 					: [{ t: d.dur, big: true }, ...quote.map((t) => ({ t, big: false }))];
-				const width = Math.max(...rows.map((r) => r.t.length * (r.big ? big * 0.56 : small * 0.47)));
-				const height = rows.filter((r) => r.big).length * big * 1.15 + quote.length * small * 1.3;
-				const side = n.side || (dy > (m.t + H - m.b) / 2 ? "u" : "l") + (dx > (m.l + W - m.r) / 2 ? "l" : "r");
+				const width = Math.max(
+					...rows.map((r) => r.t.length * (r.big ? big * 0.56 : small * 0.47))
+				);
+				const height =
+					rows.filter((r) => r.big).length * big * 1.15 +
+					quote.length * small * 1.3;
+				const side =
+					n.side ||
+					(dy > (m.t + H - m.b) / 2 ? "u" : "l") +
+						(dx > (m.l + W - m.r) / 2 ? "l" : "r");
 				const left = side[1] === "l",
 					up = side[0] === "u";
 				const ox = Math.max(56, W * 0.12),
@@ -654,8 +813,18 @@
 					ly = up ? dy - oy : dy + oy;
 				let bx = left ? lx - width : lx,
 					by = ly - big * 0.8;
-				const sx0 = bx < m.l ? m.l - bx : bx + width > W - m.r ? W - m.r - (bx + width) : 0;
-				const sy0 = by < m.t ? m.t - by : by + height > H - m.b ? H - m.b - (by + height) : 0;
+				const sx0 =
+					bx < m.l
+						? m.l - bx
+						: bx + width > W - m.r
+							? W - m.r - (bx + width)
+							: 0;
+				const sy0 =
+					by < m.t
+						? m.t - by
+						: by + height > H - m.b
+							? H - m.b - (by + height)
+							: 0;
 				lx += sx0;
 				ly += sy0;
 				bx += sx0;
@@ -678,9 +847,22 @@
 					cx = dx;
 					cy = sy;
 				}
-				const g = gNotes.append("g").attr("class", "notegrp" + (n.text ? " cuegrp" : ""));
-				if (n.text) g.append("circle").attr("class", "cue-pulse").attr("cx", dx).attr("cy", dy).attr("r", R * 1.7).attr("stroke", color(d));
-				const txt = g.append("text").attr("class", "note halo" + (n.text ? " cue" : "")).attr("x", lx).attr("y", ly).attr("text-anchor", anchor);
+				const g = gNotes
+					.append("g")
+					.attr("class", "notegrp" + (n.text ? " cuegrp" : ""));
+				if (n.text)
+					g.append("circle")
+						.attr("class", "cue-pulse")
+						.attr("cx", dx)
+						.attr("cy", dy)
+						.attr("r", R * 1.7)
+						.attr("stroke", color(d));
+				const txt = g
+					.append("text")
+					.attr("class", "note halo" + (n.text ? " cue" : ""))
+					.attr("x", lx)
+					.attr("y", ly)
+					.attr("text-anchor", anchor);
 				rows.forEach((r, j) =>
 					txt
 						.append("tspan")
@@ -710,7 +892,9 @@
 						.duration(600)
 						.attr("stroke-dashoffset", 0)
 						.on("end", function () {
-							d3.select(this).attr("stroke-dasharray", null).attr("marker-end", `url(#${uid}-arrow)`);
+							d3.select(this)
+								.attr("stroke-dasharray", null)
+								.attr("marker-end", `url(#${uid}-arrow)`);
 						});
 				}
 			});
@@ -721,8 +905,18 @@
 						if (stop !== i) return;
 						cueGone = i;
 						const dur = reduce ? 0 : 500;
-						gNotes.selectAll(".cuegrp").transition().duration(dur).attr("opacity", 0).remove();
-						dots.filter((d) => d === cue.d).transition().duration(dur).attr("r", R).attr("stroke-width", 1);
+						gNotes
+							.selectAll(".cuegrp")
+							.transition()
+							.duration(dur)
+							.attr("opacity", 0)
+							.remove();
+						dots
+							.filter((d) => d === cue.d)
+							.transition()
+							.duration(dur)
+							.attr("r", R)
+							.attr("stroke-width", 1);
 					},
 					cue.hide * 1000 + (animate && !reduce ? 750 : 0)
 				);
@@ -739,8 +933,12 @@
 			}
 			const lf = Math.log(hi),
 				lt = Math.log(target);
-			const dur = Math.max(350, DUR * Math.min(1, Math.abs(lt - lf) / Math.log(25)));
-			svg.transition("cam")
+			const dur = Math.max(
+				350,
+				DUR * Math.min(1, Math.abs(lt - lf) / Math.log(25))
+			);
+			svg
+				.transition("cam")
 				.duration(dur)
 				.ease(d3.easeCubicInOut)
 				.tween("cam", () => (t) => render(Math.exp(lf + (lt - lf) * t)))
@@ -832,8 +1030,10 @@
 		function onKey(e) {
 			const f = Math.pow(MAX / MIN, 1 / 40); // 40 small steps across the bar
 			const k = e.key;
-			if (k === "ArrowRight" || k === "ArrowUp") goFree(Math.min(MAX, hi * f), false);
-			else if (k === "ArrowLeft" || k === "ArrowDown") goFree(Math.max(MIN, hi / f), false);
+			if (k === "ArrowRight" || k === "ArrowUp")
+				goFree(Math.min(MAX, hi * f), false);
+			else if (k === "ArrowLeft" || k === "ArrowDown")
+				goFree(Math.max(MIN, hi / f), false);
 			else if (k === "PageUp") {
 				const n = STOPS.findIndex((s) => s.hi > hi * 1.01);
 				goStop(n < 0 ? STOPS.length - 1 : n);
@@ -859,7 +1059,12 @@
 		knobEl.addEventListener("keydown", onKey);
 		knobEl.addEventListener("keyup", onKeyUp);
 
-		const ro = new ResizeObserver(layout);
+		// lay out on the next frame, so a layout that resizes the chart doesn't loop the observer
+		let roFrame = 0;
+		const ro = new ResizeObserver(() => {
+			cancelAnimationFrame(roFrame);
+			roFrame = requestAnimationFrame(layout);
+		});
 		ro.observe(chartEl);
 		ro.observe(gaugeEl);
 		layout();
@@ -869,6 +1074,7 @@
 		api = { goStop, redraw: () => render(hi) };
 		return () => {
 			clearTimeout(cueTimer);
+			cancelAnimationFrame(roFrame);
 			ro.disconnect();
 			markActions.forEach((a) => a.destroy());
 			dotSel = null;
@@ -921,7 +1127,11 @@
 		style:margin-left={wide && wideBox ? `${-wideBox.left}px` : "0px"}
 		style:margin-right={wide && wideBox ? `${-wideBox.right}px` : "0px"}
 	>
-		<div class="legend filter" role="group" aria-label="Show only one kind of prediction">
+		<div
+			class="legend filter"
+			role="group"
+			aria-label="Show only one kind of prediction"
+		>
 			{#each ["exact", "partial"] as g}
 				<button
 					type="button"
@@ -929,7 +1139,10 @@
 					class:off={filter && filter !== g}
 					aria-pressed={filter === g}
 					onclick={() => (filter = filter === g ? null : g)}
-					><span class="sw dot" style:background={g === "exact" ? COLORS.exact : COLORS.partial}></span>{g === "exact" ? L.exact : L.partial}</button
+					><span
+						class="sw dot"
+						style:background={g === "exact" ? COLORS.exact : COLORS.partial}
+					></span>{g === "exact" ? L.exact : L.partial}</button
 				>
 			{/each}
 		</div>
@@ -941,23 +1154,27 @@
 					<div class="lab">{readout}</div>
 					<div class="big" aria-live="polite">{span}</div>
 				</div>
-				<div class="count"><strong>{shown}</strong> {count_of} {total}<br />{count_label}</div>
+				<div class="count">
+					<strong>{shown}</strong>
+					{count_of}
+					{total}<br />{count_label}
+				</div>
 			</div>
 			<div class="gauge" class:dragging bind:this={gaugeEl}>
 				<div class="track"></div>
 				<div class="fill" style:width="{knobX}px"></div>
 				{#each levels as s (s.step)}
 					{#if s.mark}
-					<div class="notch" style:left="{notchX(s.hi)}px"></div>
-					<button
-						type="button"
-						class="nlab"
-						class:first={s.hi === stopLo}
-						class:last={s.hi === stopHi}
-						class:on={atStop === s.step}
-						style:left="{notchX(s.hi)}px"
-						onclick={() => api && api.goStop(s.step)}>{s.label}</button
-					>
+						<div class="notch" style:left="{notchX(s.hi)}px"></div>
+						<button
+							type="button"
+							class="nlab"
+							class:first={s.hi === stopLo}
+							class:last={s.hi === stopHi}
+							class:on={atStop === s.step}
+							style:left="{notchX(s.hi)}px"
+							onclick={() => api && api.goStop(s.step)}>{s.label}</button
+						>
 					{/if}
 				{/each}
 				<div
@@ -1113,6 +1330,19 @@
 		font-size: clamp(20px, 2.4vw, 28px);
 		font-weight: 800;
 		font-variant-numeric: tabular-nums;
+	}
+	/* small phones: let the count wrap instead of pushing the page sideways */
+	@media (max-width: 480px) {
+		.readout {
+			gap: 10px;
+		}
+		.readout > div {
+			min-width: 0;
+		}
+		.readout .count {
+			white-space: normal;
+			font-size: 13px;
+		}
 	}
 	.gauge {
 		position: relative;

@@ -227,6 +227,8 @@
 		background: var(--ink);
 		color: var(--card);
 		position: relative;
+		/* the tilted stamp can poke past the screen edge on small phones */
+		overflow-x: clip;
 	}
 	.in {
 		max-width: 1240px;

@@ -1537,8 +1537,8 @@
 			flex-wrap: nowrap;
 			overflow-x: auto;
 			scrollbar-width: none;
-			margin-right: calc(-1 * max(4vw, 16px));
-			padding: 2px max(4vw, 16px) 2px 2px;
+			/* scrolls sideways inside the chart's own padding (a negative margin here overflowed the page) */
+			padding: 2px 12px 2px 2px;
 		}
 		.topics-f .chip {
 			flex: none;
