@@ -50,6 +50,7 @@
     {
       "type": "opener",
       "value": {
+        "title": "Answer two quiz questions to continue with the story!",
         "ask": "Did this prediction come true?",
         "yes": "Came true",
         "no": "Never happened",

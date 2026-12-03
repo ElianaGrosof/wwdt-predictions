@@ -19,6 +19,7 @@
 	} from "$utils/audio.svelte.js";
 
 	let {
+		title = "Answer two quiz questions to continue with the story!",
 		ask = "Did this prediction come true?",
 		yes = "Came true",
 		no = "Never happened",
@@ -104,6 +105,16 @@
 					skipped = true;
 				}}>{skip}</button
 			>
+		</div>
+	{/if}
+	{#if title && qs.length}
+		<div class="head">
+			<h2>{@html md(title)}</h2>
+			<!-- points down at the first question's answer buttons -->
+			<svg class="arrow" viewBox="0 0 120 110" aria-hidden="true">
+				<path d="M8 14 C 60 4, 104 30, 92 92" />
+				<path d="M74 76 L 92 96 L 106 72" />
+			</svg>
 		</div>
 	{/if}
 	{#each qs as q, k}
@@ -524,6 +535,41 @@
 		font: 600 14px/1.3 var(--sans);
 		margin-top: 8px;
 	}
+	/* the call to action above the first question, with an arrow down to its answers */
+	.head {
+		max-width: 1240px;
+		margin: 0 auto 4px;
+		padding: 0 max(4vw, 16px);
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 0.8fr);
+		gap: 22px;
+		align-items: end;
+	}
+	.head h2 {
+		grid-column: 1 / 3;
+		font: 900 clamp(28px, 3.6vw, 46px) / 1.08 var(--sans);
+		letter-spacing: -0.01em;
+		color: var(--ink);
+		margin: 0;
+		text-wrap: balance;
+	}
+	.arrow {
+		width: 110px;
+		height: auto;
+		justify-self: center;
+		margin-right: 40px;
+		fill: none;
+		stroke: var(--ink);
+		stroke-width: 6;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		animation: nudge 1.4s ease-in-out infinite;
+	}
+	@keyframes nudge {
+		50% {
+			transform: translateY(6px);
+		}
+	}
 	.skiprow {
 		max-width: 1240px;
 		margin: 0 auto 6px;
@@ -548,6 +594,21 @@
 	}
 
 	@media (max-width: 760px) {
+		.head {
+			grid-template-columns: 1fr;
+			justify-items: center;
+			text-align: center;
+			gap: 6px;
+		}
+		.head h2 {
+			grid-column: auto;
+		}
+		.arrow {
+			width: 56px;
+			margin: 0;
+			transform: rotate(35deg);
+			animation: none;
+		}
 		.in {
 			grid-template-columns: 1fr;
 			gap: 14px;
@@ -568,6 +629,7 @@
 		.ring,
 		.shake,
 		.ans.hit,
+		.arrow,
 		.fade {
 			animation-duration: 0.01s;
 			animation-delay: 0s;
